@@ -1,0 +1,65 @@
+{
+  "update_url": "https://clients2.google.com/service/update2/crx",
+  "manifest_version": 3,
+  "name": "WASenderPro Ninja Profesional M3",
+  "description": "Whatsapp Marketing Software, Complete Features and Easy to Use M3",
+  "version": "1.5.3",
+  "homepage_url": "http://wasenderpro.com/",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'",
+    "sandbox": "sandbox;"
+  },
+  "content_scripts": [
+    {
+      "run_at": "document_start",
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["js/ContentScriptStart.js"],
+      "css": []
+    },
+    {
+      "run_at": "document_end",
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["js/ContentScriptEnd.js"],
+      "css": []
+    },
+    {
+      "run_at": "document_end",
+      "matches": ["https://www.blackbox.ai/*"],
+      "js": ["js/BlackBoxAIScriptEnd.js"],
+      "css": []
+    }
+  ],
+  "action": {
+    "default_icon": "images/wsp128.png"
+  },
+  "icons": {
+    "16": "images/wsp16.png",
+    "48": "images/wsp48.png",
+    "128": "images/wsp128.png"
+  },
+  "permissions": ["debugger", "storage", "tabs", "activeTab", "browsingData", "cookies", "declarativeNetRequest", "notifications"],
+  "host_permissions": [
+    "*://*.whatsapp.com/*",
+    "*://*.whatsapp.net/*",
+    "*://*.google.com/*",
+    "*://google.com/*",
+    "*://*.wasenderpro.com/*",
+    "*://*.blackbox.ai/*",
+    "*://blackbox.ai/*",
+    "*://*.perplexity.ai/*",
+    "*://perplexity.ai/*",
+    "*://*.ngx.my.id/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["js/*"],
+      "matches": ["*://web.whatsapp.com/*", "*://*.blackbox.ai/*", "*://*.perplexity.ai/*", "*://*.wasenderpro.com/*", "*://*.ngx.my.id/*"]
+    }
+  ],
+  "externally_connectable": {
+    "matches": ["*://web.whatsapp.com/*", "*://*.blackbox.ai/*", "*://*.perplexity.ai/*", "*://*.wasenderpro.com/*", "*://*.ngx.my.id/*"]
+  }
+}
